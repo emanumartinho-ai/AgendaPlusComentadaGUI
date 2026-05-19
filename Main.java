@@ -8,15 +8,8 @@ public class Main {
     // "main" e o nome especial que o Java procura para iniciar o programa.
     // "String[] args" e uma lista de textos recebidos pelo programa pela linha de comandos.
     public static void main(String[] args) {
-        // "Menu menu" cria uma variavel chamada menu que pode guardar um objeto do tipo Menu.
-        // "=" atribui um valor a variavel.
-        // "new Menu()" cria um novo objeto da classe Menu, chamando o construtor Menu().
-        // ";" termina a instrucao. Em Java, quase todas as instrucoes acabam com ponto e virgula.
-        Menu menu = new Menu();
-
-        // O ponto "." e usado para chamar um metodo de um objeto.
-        // Aqui estamos a dizer: no objeto "menu", executa o metodo "iniciar".
-        // Os parenteses "()" indicam chamada de metodo. Estao vazios porque nao passamos argumentos.
-        menu.iniciar();
+        // A versao grafica da agenda e iniciada por este metodo static.
+        // Ele cria a janela Swing no sitio correto para interfaces graficas.
+        AgendaGUI.iniciar();
     }
 }
