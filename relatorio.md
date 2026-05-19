@@ -387,30 +387,146 @@ porque reduz erros de escrita e limita os valores a opcoes validas.
 
 O diagrama de classes pode ser descrito da seguinte forma:
 
-```text
-Main
- |
- | cria
- v
-AgendaGUI
- |
- | usa
- v
-Agenda
- |
- | contem varios
- v
-Contacto
- |
- | usa
- v
-TipoContacto
+```mermaid
+classDiagram
+    class Main {
+        +main(String[] args) void
+    }
 
-Menu
- |
- | tambem pode usar
- v
-Agenda
+    class AgendaGUI {
+        -String FICHEIRO_CONTACTOS
+        -Agenda agenda
+        -ContactosTableModel tableModel
+        -JTable tabelaContactos
+        -JTextField campoNome
+        -JTextField campoTelefone
+        -JTextField campoEmail
+        -JTextField campoPesquisa
+        -JComboBox~TipoContacto~ comboTipo
+        -JComboBox~String~ comboFiltro
+        -JCheckBox checkFavorito
+        -String nomeSelecionadoParaEdicao
+        +AgendaGUI()
+        +iniciar() void
+        -configurarJanela() void
+        -construirInterface() void
+        -adicionarContacto() void
+        -guardarEdicao() void
+        -removerContactoSelecionado() void
+        -alternarFavoritoSelecionado() void
+        -criarContactoDoFormulario() Contacto
+        -atualizarLista() void
+        -obterContactoSelecionado() Contacto
+    }
+
+    class ContactosTableModel {
+        -String[] colunas
+        -ArrayList~Contacto~ contactos
+        +setContactos(ArrayList~Contacto~ contactos) void
+        +getContactoAt(int linha) Contacto
+        +getRowCount() int
+        +getColumnCount() int
+        +getColumnName(int coluna) String
+        +getValueAt(int linha, int coluna) Object
+    }
+
+    class Menu {
+        -String FICHEIRO_CONTACTOS
+        -Agenda agenda
+        -Scanner scanner
+        +Menu()
+        +iniciar() void
+        -mostrarMenu() void
+        -executarOpcao(int opcao) void
+        -adicionarContacto() void
+        -procurarPorNome() void
+        -procurarPorTelefoneOuEmail() void
+        -editarContacto() void
+        -alternarFavorito() void
+        -removerContacto() void
+        -listarPorTipo() void
+        -mostrarEstatisticas() void
+        -listarContactos(ArrayList~Contacto~ contactos) void
+        -lerTextoObrigatorio(String mensagem) String
+        -lerTelefone() String
+        -lerEmail() String
+        -lerTipoContacto() TipoContacto
+        -lerSimOuNao(String mensagem) boolean
+        -lerInteiro(String mensagem) int
+    }
+
+    class Agenda {
+        -ArrayList~Contacto~ contactos
+        +Agenda()
+        +adicionarContacto(Contacto contacto) boolean
+        +getContactos() ArrayList~Contacto~
+        +procurarPorNome(String nome) ArrayList~Contacto~
+        +procurarPorTelefoneOuEmail(String pesquisa) ArrayList~Contacto~
+        +listarFavoritos() ArrayList~Contacto~
+        +listarPorTipo(TipoContacto tipo) ArrayList~Contacto~
+        +editarContacto(String nomeAntigo, String novoNome, String novoTelefone, String novoEmail, TipoContacto novoTipo) boolean
+        +alternarFavorito(String nome) boolean
+        +removerPorNome(String nome) boolean
+        +ordenarAlfabeticamente() void
+        +contarContactos() int
+        +contarPorTipo(TipoContacto tipo) int
+        +contarFavoritos() int
+        +guardarEmFicheiro(String nomeFicheiro) void
+        +carregarDeFicheiro(String nomeFicheiro) void
+        -encontrarPorNomeExato(String nome) Contacto
+        -existeTelefoneOuEmail(String telefone, String email, Contacto contactoIgnorado) boolean
+    }
+
+    class Contacto {
+        -String nome
+        -String telefone
+        -String email
+        -TipoContacto tipo
+        -boolean favorito
+        +Contacto(String nome, String telefone, String email, TipoContacto tipo, boolean favorito)
+        +getNome() String
+        +getTelefone() String
+        +getEmail() String
+        +getTipo() TipoContacto
+        +isFavorito() boolean
+        +atualizarDados(String nome, String telefone, String email, TipoContacto tipo) void
+        +alternarFavorito() void
+        +correspondeAoNome(String pesquisa) boolean
+        +correspondeAoTelefoneOuEmail(String pesquisa) boolean
+        +paraLinhaFicheiro() String
+        +deLinhaFicheiro(String linha) Contacto
+        +toString() String
+        -escapar(String texto) String
+        -limpar(String texto) String
+    }
+
+    class TipoContacto {
+        <<enumeration>>
+        FAMILIA
+        AMIGO
+        TRABALHO
+        OUTRO
+        -String descricao
+        +getDescricao() String
+        +deTexto(String texto) TipoContacto
+    }
+
+    class JFrame
+    class AbstractTableModel
+
+    Main ..> AgendaGUI : inicia
+    AgendaGUI --|> JFrame : herda
+    AgendaGUI *-- Agenda : gere
+    AgendaGUI *-- ContactosTableModel : usa
+    ContactosTableModel --|> AbstractTableModel : herda
+    ContactosTableModel o-- "0..*" Contacto : mostra
+    Menu *-- Agenda : usa
+    Agenda *-- "0..*" Contacto : contem
+    Contacto --> TipoContacto : tem
+    Menu ..> Contacto : cria/lista
+    Menu ..> TipoContacto : escolhe
+    AgendaGUI ..> Contacto : cria/edita
+    AgendaGUI ..> TipoContacto : filtra/escolhe
 ```
 
 Em termos de multiplicidade:
