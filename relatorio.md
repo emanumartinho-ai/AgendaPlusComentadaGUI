@@ -4,17 +4,18 @@
 
 Este projeto consiste no desenvolvimento de uma Agenda de Contactos em Java,
 criada com objetivos pedagogicos. A aplicacao permite gerir uma pequena lista de
-contactos atraves de um menu interativo na consola.
+contactos atraves de uma interface grafica criada com Swing.
 
 O projeto foi pensado para consolidar conceitos fundamentais de Programacao
 Orientada a Objetos, tais como criacao de classes, encapsulamento, construtores,
 metodos, composicao, enumeracoes, listas dinamicas com `ArrayList`, leitura de
-dados com `Scanner` e persistencia simples em ficheiro de texto.
+dados, eventos de interface grafica e persistencia simples em ficheiro de texto.
 
-A aplicacao encontra-se organizada em cinco elementos principais:
+A aplicacao encontra-se organizada em seis elementos principais:
 
 - `Main`: ponto de entrada do programa.
-- `Menu`: responsavel pela interacao com o utilizador.
+- `AgendaGUI`: responsavel pela interacao grafica com o utilizador.
+- `Menu`: versao de consola mantida como referencia pedagogica.
 - `Agenda`: responsavel pela gestao da lista de contactos.
 - `Contacto`: representa os dados e comportamentos de cada contacto.
 - `TipoContacto`: enumeracao que define os tipos validos de contacto.
@@ -22,7 +23,8 @@ A aplicacao encontra-se organizada em cinco elementos principais:
 O projeto evoluiu de uma versao simples para uma versao mais completa, com
 validacao de dados, pesquisa, remocao, ordenacao, edicao, favoritos, filtros por
 tipo, estatisticas, prevencao de duplicados e armazenamento dos contactos em
-ficheiro.
+ficheiro. Numa fase posterior, foi acrescentada uma interface grafica com Swing,
+permitindo uma utilizacao mais visual e intuitiva.
 
 ## 2. Levantamento de Requisitos
 
@@ -57,7 +59,7 @@ do sistema.
 
 | Codigo | Requisito |
 | --- | --- |
-| RNF01 | A aplicacao deve ser simples de utilizar atraves da consola. |
+| RNF01 | A aplicacao deve ser simples de utilizar atraves de uma interface grafica. |
 | RNF02 | O codigo deve estar dividido por classes com responsabilidades claras. |
 | RNF03 | A informacao dos contactos deve persistir entre execucoes do programa. |
 | RNF04 | O sistema deve apresentar mensagens compreensiveis ao utilizador. |
@@ -65,6 +67,7 @@ do sistema.
 | RNF06 | A aplicacao deve poder ser compilada com comandos Java simples, como `javac *.java`. |
 | RNF07 | O codigo deve favorecer bons principios de POO, como encapsulamento e separacao de responsabilidades. |
 | RNF08 | O codigo deve estar comentado para facilitar a aprendizagem de iniciantes. |
+| RNF09 | A interface deve apresentar controlos claros, feedback compreensivel e evitar a introducao de dados invalidos sempre que possivel. |
 
 ## 3. Modelacao: Casos de Uso e User Stories
 
@@ -79,14 +82,14 @@ nome, telefone, email, tipo de contacto e indicacao de favorito.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Adicionar contacto".
-2. O sistema pede o nome.
-3. O sistema pede o telefone.
+1. O utilizador preenche o formulario lateral da janela.
+2. O sistema recebe o nome.
+3. O sistema recebe o telefone.
 4. O sistema valida se o telefone tem 9 digitos.
-5. O sistema pede o email.
+5. O sistema recebe o email.
 6. O sistema valida se o email contem `@` e `.`.
-7. O sistema pede o tipo de contacto.
-8. O sistema pergunta se o contacto e favorito.
+7. O utilizador escolhe o tipo de contacto numa lista.
+8. O utilizador marca ou desmarca a opcao de favorito.
 9. O sistema verifica se ja existe contacto com o mesmo telefone ou email.
 10. O contacto e adicionado a agenda.
 11. A lista e guardada no ficheiro `contactos.txt`.
@@ -104,10 +107,10 @@ nome, telefone, email, tipo de contacto e indicacao de favorito.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Listar contactos".
+1. O utilizador abre a aplicacao.
 2. O sistema verifica se existem contactos.
-3. Se existirem contactos, o sistema apresenta cada contacto na consola.
-4. Se nao existirem contactos, o sistema apresenta uma mensagem informativa.
+3. Se existirem contactos, o sistema apresenta cada contacto numa tabela.
+4. Se nao existirem contactos, a tabela fica vazia.
 
 #### Caso de Uso 3 - Procurar Contacto por Nome
 
@@ -118,10 +121,10 @@ do nome.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Procurar contacto por nome".
-2. O sistema pede o nome a pesquisar.
+1. O utilizador escreve no campo de pesquisa.
+2. O sistema recebe o texto a pesquisar.
 3. O sistema procura contactos cujo nome contenha o texto introduzido.
-4. O sistema apresenta os resultados encontrados.
+4. O sistema atualiza a tabela com os resultados encontrados.
 
 #### Caso de Uso 4 - Procurar por Telefone ou Email
 
@@ -131,24 +134,26 @@ do nome.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Procurar por telefone ou email".
-2. O sistema pede o texto de pesquisa.
+1. O utilizador escreve no campo de pesquisa.
+2. O sistema recebe o texto de pesquisa.
 3. O sistema compara o texto com os telefones e emails existentes.
-4. O sistema apresenta os contactos encontrados.
+4. O sistema atualiza a tabela com os contactos encontrados.
 
 #### Caso de Uso 5 - Remover Contacto
 
 **Ator principal:** Utilizador
 
-**Descricao:** O utilizador remove um contacto da agenda atraves do nome.
+**Descricao:** O utilizador remove um contacto da agenda a partir da selecao na
+tabela.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Remover contacto".
-2. O sistema pede o nome do contacto a remover.
-3. O sistema procura um contacto com esse nome.
-4. Se encontrar, remove o contacto e guarda a lista atualizada.
-5. Se nao encontrar, apresenta uma mensagem de erro.
+1. O utilizador seleciona um contacto na tabela.
+2. O sistema preenche o formulario com os dados selecionados.
+3. O utilizador carrega no botao "Remover".
+4. O sistema pede confirmacao.
+5. Se o utilizador confirmar, remove o contacto e guarda a lista atualizada.
+6. Se nao existir selecao, apresenta uma mensagem de erro.
 
 #### Caso de Uso 6 - Ordenar Contactos
 
@@ -158,10 +163,10 @@ do nome.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Ordenar alfabeticamente".
-2. O sistema ordena a lista de contactos pelo nome.
-3. O sistema guarda a lista ordenada.
-4. O sistema informa que a ordenacao foi concluida.
+1. O utilizador adiciona ou edita contactos.
+2. O sistema ordena automaticamente a lista de contactos pelo nome.
+3. O sistema atualiza a tabela com a ordem alfabetica.
+4. O sistema guarda a lista ordenada.
 
 #### Caso de Uso 7 - Editar Contacto
 
@@ -171,13 +176,14 @@ do nome.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Editar contacto".
-2. O sistema pede o nome do contacto a editar.
-3. O sistema pede o novo nome, telefone, email e tipo.
+1. O utilizador seleciona um contacto na tabela.
+2. O sistema copia os dados do contacto para o formulario.
+3. O utilizador altera nome, telefone, email, tipo ou favorito.
 4. O sistema valida telefone e email.
 5. O sistema verifica se os novos dados nao criam duplicados.
-6. O sistema atualiza o contacto.
-7. O sistema guarda a lista atualizada.
+6. O utilizador carrega no botao "Guardar edicao".
+7. O sistema atualiza o contacto.
+8. O sistema guarda a lista atualizada.
 
 #### Caso de Uso 8 - Alternar Favorito
 
@@ -187,11 +193,11 @@ do nome.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Alternar favorito".
-2. O sistema pede o nome do contacto.
-3. O sistema procura o contacto.
+1. O utilizador seleciona um contacto na tabela.
+2. O utilizador carrega no botao "Alternar favorito".
+3. O sistema procura o contacto selecionado.
 4. Se encontrar, inverte o estado de favorito.
-5. O sistema guarda a alteracao.
+5. O sistema guarda a alteracao e atualiza a tabela.
 
 #### Caso de Uso 9 - Listar Favoritos
 
@@ -202,9 +208,9 @@ favoritos.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Listar favoritos".
+1. O utilizador escolhe o filtro "Favoritos".
 2. O sistema filtra os contactos favoritos.
-3. O sistema apresenta os resultados.
+3. O sistema apresenta os resultados na tabela.
 
 #### Caso de Uso 10 - Listar por Tipo
 
@@ -214,11 +220,11 @@ favoritos.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Listar por tipo".
+1. O utilizador abre a lista de filtros.
 2. O sistema apresenta os tipos disponiveis.
-3. O utilizador escolhe um tipo.
+3. O utilizador escolhe um tipo de contacto.
 4. O sistema filtra os contactos desse tipo.
-5. O sistema apresenta os resultados.
+5. O sistema apresenta os resultados na tabela.
 
 #### Caso de Uso 11 - Mostrar Estatisticas
 
@@ -228,10 +234,11 @@ favoritos.
 
 **Fluxo principal:**
 
-1. O utilizador escolhe a opcao "Mostrar estatisticas".
-2. O sistema mostra o total de contactos.
-3. O sistema mostra o total de favoritos.
-4. O sistema mostra a quantidade de contactos por tipo.
+1. O utilizador abre a aplicacao ou realiza uma alteracao.
+2. O sistema atualiza o rodape da janela.
+3. O sistema mostra o total de contactos.
+4. O sistema mostra o total de favoritos.
+5. O sistema mostra a quantidade de contactos por tipo.
 
 ### 3.2 User Stories
 
@@ -249,34 +256,58 @@ favoritos.
 | US10 | Como utilizador, quero filtrar contactos por tipo para encontrar grupos de pessoas mais rapidamente. |
 | US11 | Como utilizador, quero ver estatisticas para perceber a composicao da minha agenda. |
 | US12 | Como utilizador, quero evitar duplicados para manter a agenda limpa e coerente. |
+| US13 | Como utilizador, quero usar uma interface grafica para gerir contactos de forma mais intuitiva. |
+| US14 | Como estudante, quero ler comentarios no codigo Swing para aprender como funcionam janelas, tabelas, formularios e eventos. |
 
 ## 4. Arquitetura: Explicacao do Diagrama de Classes
 
 A arquitetura do projeto segue uma divisao simples por responsabilidades,
-adequada a uma aplicacao de consola e a um contexto de aprendizagem.
+adequada a uma aplicacao grafica simples e a um contexto de aprendizagem.
 
 ### 4.1 Classe `Main`
 
 A classe `Main` contem o metodo `main`, que representa o ponto de entrada da
-aplicacao. A sua responsabilidade e criar um objeto da classe `Menu` e iniciar a
-execucao do programa.
+aplicacao. A sua responsabilidade e iniciar a interface grafica atraves da classe
+`AgendaGUI`.
 
 ```java
 public class Main {
     public static void main(String[] args) {
-        Menu menu = new Menu();
-        menu.iniciar();
+        AgendaGUI.iniciar();
     }
 }
 ```
 
 Esta classe nao contem regras de negocio, pois apenas arranca a aplicacao.
 
-### 4.2 Classe `Menu`
+### 4.2 Classe `AgendaGUI`
+
+A classe `AgendaGUI` e responsavel pela interface grafica da aplicacao. Esta
+classe herda de `JFrame`, cria a janela principal e organiza os componentes
+Swing necessarios para o utilizador gerir os contactos.
+
+Principais responsabilidades:
+
+- Criar a janela principal da aplicacao.
+- Mostrar os contactos numa `JTable`.
+- Permitir pesquisa instantanea por nome, telefone ou email.
+- Permitir filtragem por favoritos e por tipo de contacto.
+- Recolher dados atraves de `JTextField`, `JComboBox` e `JCheckBox`.
+- Associar botoes a acoes como adicionar, editar, remover e alternar favorito.
+- Mostrar mensagens de erro, confirmacao e informacao com `JOptionPane`.
+- Atualizar estatisticas no rodape da janela.
+- Guardar os contactos apos alteracoes e ao fechar a aplicacao.
+
+A classe `AgendaGUI` contem uma instancia de `Agenda`. Assim, a interface
+grafica nao guarda diretamente a logica principal; ela recolhe dados do
+utilizador e chama os metodos apropriados da classe `Agenda`.
+
+### 4.3 Classe `Menu`
 
 A classe `Menu` e responsavel pela interacao com o utilizador. E nesta classe
 que sao apresentadas as opcoes, lidas as respostas e chamadas as operacoes da
-agenda.
+agenda. Na versao atual, esta classe fica mantida como referencia de consola,
+mas o programa principal ja arranca pela interface Swing.
 
 Principais responsabilidades:
 
@@ -289,7 +320,7 @@ Principais responsabilidades:
 A classe `Menu` contem uma instancia de `Agenda`, o que demonstra composicao:
 um objeto usa outro objeto para cumprir parte da funcionalidade.
 
-### 4.3 Classe `Agenda`
+### 4.4 Classe `Agenda`
 
 A classe `Agenda` representa a estrutura que guarda e gere os contactos.
 Internamente, utiliza um `ArrayList<Contacto>`.
@@ -314,7 +345,7 @@ Principais responsabilidades:
 Esta classe concentra a logica principal da aplicacao, separando-a da interacao
 com o utilizador.
 
-### 4.4 Classe `Contacto`
+### 4.5 Classe `Contacto`
 
 A classe `Contacto` representa uma entidade do sistema. Cada objeto desta classe
 corresponde a uma pessoa guardada na agenda.
@@ -339,7 +370,7 @@ Principais responsabilidades:
 - Criar um contacto a partir de uma linha de ficheiro.
 - Apresentar o contacto em formato textual atraves do metodo `toString`.
 
-### 4.5 Enum `TipoContacto`
+### 4.6 Enum `TipoContacto`
 
 O `TipoContacto` e uma enumeracao que define os tipos permitidos para um
 contacto:
@@ -352,7 +383,7 @@ contacto:
 A utilizacao de um `enum` e melhor do que guardar o tipo como texto livre,
 porque reduz erros de escrita e limita os valores a opcoes validas.
 
-### 4.6 Relacoes entre Classes
+### 4.7 Relacoes entre Classes
 
 O diagrama de classes pode ser descrito da seguinte forma:
 
@@ -361,7 +392,7 @@ Main
  |
  | cria
  v
-Menu
+AgendaGUI
  |
  | usa
  v
@@ -374,11 +405,18 @@ Contacto
  | usa
  v
 TipoContacto
+
+Menu
+ |
+ | tambem pode usar
+ v
+Agenda
 ```
 
 Em termos de multiplicidade:
 
-- Um `Menu` possui uma `Agenda`.
+- Uma `AgendaGUI` possui uma `Agenda`.
+- Um `Menu` tambem possui uma `Agenda`, caso a versao de consola seja usada.
 - Uma `Agenda` possui zero ou muitos `Contacto`.
 - Cada `Contacto` possui um `TipoContacto`.
 - `TipoContacto` possui um conjunto fixo de valores possiveis.
@@ -390,8 +428,9 @@ funcao especifica.
 
 ### 5.1 Encapsulamento
 
-Os atributos das classes `Contacto`, `Agenda` e `Menu` sao privados. Isto evita
-que outras classes alterem diretamente o estado interno dos objetos.
+Os atributos das classes `Contacto`, `Agenda`, `AgendaGUI` e `Menu` sao
+privados. Isto evita que outras classes alterem diretamente o estado interno dos
+objetos.
 
 Exemplo:
 
@@ -408,7 +447,8 @@ Cada classe tem um papel claro:
 
 - `Contacto` representa um contacto.
 - `Agenda` gere contactos.
-- `Menu` interage com o utilizador.
+- `AgendaGUI` interage com o utilizador atraves de Swing.
+- `Menu` interage com o utilizador atraves da consola.
 - `Main` inicia o programa.
 - `TipoContacto` define os tipos permitidos.
 
@@ -416,8 +456,9 @@ Isto torna o projeto mais facil de compreender e alterar.
 
 ### 5.3 Composicao
 
-A classe `Menu` contem uma `Agenda`, e a classe `Agenda` contem varios
-`Contacto`. Isto mostra composicao, um principio importante em POO.
+A classe `AgendaGUI` contem uma `Agenda`, a classe `Menu` tambem pode conter uma
+`Agenda`, e a classe `Agenda` contem varios `Contacto`. Isto mostra composicao,
+um principio importante em POO.
 
 ### 5.4 Abstracao
 
@@ -428,6 +469,26 @@ internamente. Basta chamar metodos como `listarFavoritos` ou `editarContacto`.
 
 O `TipoContacto` limita os tipos a valores conhecidos. Isto torna o codigo mais
 seguro e mais facil de manter.
+
+### 5.6 Principios de UI/UX na Interface Grafica
+
+A versao Swing foi desenhada para tornar as operacoes principais mais visiveis e
+faceis de usar. Em vez de obrigar o utilizador a decorar numeros de menu, a
+interface apresenta uma tabela, um formulario e botoes com acoes diretas.
+
+Principios aplicados:
+
+- A tabela ocupa a area central, porque consultar contactos e a tarefa mais
+  frequente.
+- O formulario fica sempre visivel, reduzindo passos para adicionar ou editar.
+- A pesquisa atualiza os resultados enquanto o utilizador escreve.
+- Os filtros usam opcoes fechadas, evitando erros de escrita.
+- Os botoes de editar, remover e alternar favorito so ficam ativos quando ha um
+  contacto selecionado.
+- A remocao pede confirmacao antes de apagar dados.
+- As mensagens de erro indicam o problema de forma simples.
+- As estatisticas ficam no rodape, como informacao secundaria mas sempre
+  acessivel.
 
 ## 6. Conclusao e Reflexao Tecnica
 
@@ -440,7 +501,10 @@ Ao longo do desenvolvimento, foram aplicados conceitos importantes:
 - Separacao de responsabilidades entre classes.
 - Encapsulamento dos dados.
 - Utilizacao de `ArrayList` para armazenar varios objetos.
-- Criacao de menus interativos com `Scanner`.
+- Criacao de uma interface grafica com Swing.
+- Utilizacao de componentes como `JFrame`, `JTable`, `JTextField`, `JComboBox`,
+  `JCheckBox`, `JButton` e `JOptionPane`.
+- Tratamento de eventos com listeners.
 - Validacao basica de dados introduzidos pelo utilizador.
 - Persistencia simples em ficheiro de texto.
 - Ordenacao, pesquisa e filtragem em listas.
@@ -455,7 +519,8 @@ introduzir complexidade adicional, como bases de dados.
 Como melhorias futuras, o projeto poderia incluir validacao mais rigorosa de
 emails, tratamento mais completo de caracteres especiais em ficheiros CSV,
 testes automaticos, identificadores unicos para contactos, pesquisa por varios
-campos em simultaneo ou uma interface grafica com JavaFX ou Swing.
+campos em simultaneo, ordenacao direta pelas colunas da tabela, exportacao para
+CSV ou uma interface grafica mais avancada com JavaFX.
 
 Em conclusao, este projeto permite ao aluno compreender a evolucao natural de um
 programa simples para uma aplicacao organizada em varias classes, aproximando-se
